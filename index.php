@@ -1,6 +1,6 @@
 <?php
-require_once 'database.php';
-require_once 'article.php';
+require_once 'classes/database.php';
+require_once 'classes/Article.php';
 
 $database = new Database();
 $db = $database->getConnection();
@@ -160,6 +160,7 @@ $articles = $article->All();
             margin-bottom: 15px;
             color: var(--text-muted);
         }
+
         .card-footer {
             display: flex;
             justify-content: space-between;
@@ -224,16 +225,68 @@ $articles = $article->All();
                 opacity: 0;
             }
         }
+
+        .nexus-admin-fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-purple), #4a0080);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary-blue);
+            text-decoration: none;
+
+            box-shadow: 0 0 15px rgba(106, 13, 173, 0.6),
+                inset 0 0 5px rgba(0, 255, 255, 0.3);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .nexus-admin-fab:hover {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 0 0 25px var(--primary-purple),
+                0 0 10px var(--primary-blue);
+            color: white;
+        }
+
+        .nexus-admin-fab::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid var(--primary-blue);
+            animation: nexus-pulse 2s infinite;
+            opacity: 0;
+        }
+
+        @keyframes nexus-pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
     </style>
 </head>
 
 <body>
     <header class="navbar">
         <div class="logo">
-            <img src="7X-V5-02-26.png" alt="7x logo">
+            <img src="assets/7X-V5-02-26.png" alt="7x logo">
             <h1>7X BLOG<span>.</span></h1>
         </div>
-        <a href="create.php" class="btn-add">+ ADD NEW ARTICLE</a>
+        <a href="admin\create.php" class="btn-add">+ ADD NEW ARTICLE</a>
     </header>
 
     <main class="container">
@@ -259,6 +312,12 @@ $articles = $article->All();
             <?php endif; ?>
         </div>
     </main>
+
+    <a href="admin/dashboard.php" class="nexus-admin-fab" title="Admin Dashboard">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+        </svg>
+    </a>
 
 </body>
 
