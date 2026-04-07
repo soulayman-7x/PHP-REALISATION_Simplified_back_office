@@ -22,11 +22,6 @@ This is a simple web application to manage blog articles. I built it using **PHP
 - `index.php`: The main visitor page.
 - `script.sql`: Database setup file.
 
-## How to Install
-1. Download the project files.
-2. Import `script.sql` into your **phpMyAdmin**.
-3. Change database settings in `classes/database.php`.
-4. Open the project in your local server (XAMPP or WAMP).
 
 ## Author
 **SOULAYMAN 7X**
