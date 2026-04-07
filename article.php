@@ -14,18 +14,18 @@ class Article{
     }
 
     public function All() {
-        $sql = "SELECT 
-                    {$this->table}.*
-                    article_images.image_path,
-                    article_images.alt_text
-                FROM {$this->table}
-                LEFT JOIN article_images
-                    ON {$this->table}.id = article_images.article_id AND article_images.is_main = 1
-                ORDER BY {$this->table}.id DESC";
-        $stmt = $this->conn->prepare($sql);
-        $stmt->execute();
+            $sql = "SELECT 
+                        {$this->table}.*, 
+                        article_images.image_path,
+                        article_images.alt_text
+                    FROM {$this->table}
+                    LEFT JOIN article_images
+                        ON {$this->table}.id = article_images.article_id AND article_images.is_main = 1
+                    ORDER BY {$this->table}.id DESC";
+            $stmt = $this->conn->prepare($sql);
+            $stmt->execute();
 
-        return $stmt->fetchAll(PDO::FETCH_ASSOC); 
+            return $stmt->fetchAll(PDO::FETCH_ASSOC); 
     }
 
     public function create() {
@@ -67,5 +67,13 @@ class Article{
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
         
+    }
+
+    public function findById($id) {
+        $sql = "SELECT * FROM {$this->table} WHERE id = :id";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->execute(['id' => $id]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 }
