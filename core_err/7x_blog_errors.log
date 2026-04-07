@@ -1,0 +1,3 @@
+[2026-04-07 14:15:36] 7X_SYSTEM_ERROR: SQLSTATE[HY000] [2002] php_network_getaddresses: getaddrinfo for local,host failed: Hôte inconnu. 
+[2026-04-07 14:15:37] 7X_SYSTEM_ERROR: SQLSTATE[HY000] [2002] php_network_getaddresses: getaddrinfo for local,host failed: Hôte inconnu. 
+[2026-04-07 14:16:01] 7X_SYSTEM_ERROR: SQLSTATE[HY000] [2002] php_network_getaddresses: getaddrinfo for local,host failed: Hôte inconnu. 
