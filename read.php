@@ -1,6 +1,6 @@
 <?php
-require_once 'database.php';
-require_once 'article.php';
+require_once 'classes/database.php';
+require_once 'classes/Article.php';
 
 $current_article = null;
 $article_image_path = 'uploads/default.png';
