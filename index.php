@@ -46,6 +46,12 @@ $articles = $article->All();
         }
 
         ::-webkit-scrollbar-track {
+            background: var(--card-bg);
+            border: 2px solid var(--bg-dark);
+            box-shadow: inset 0 0 5px rgba(0, 255, 255, 0.2);
+        }
+
+        ::-webkit-scrollbar-thumb {
             background: linear-gradient(180deg, var(--primary-purple) 0%, var(--primary-blue) 100%);
             border: 2px solid var(--bg-dark);
             box-shadow: inset 0 0 5px rgba(0, 255, 255, 0.2);
