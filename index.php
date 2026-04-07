@@ -40,7 +40,23 @@ $articles = $article->All();
             color: var(--text-light);
         }
 
+        ::-webkit-scrollbar {
+            width: 10px;
+            background-color: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-track {
+            background: linear-gradient(180deg, var(--primary-purple) 0%, var(--primary-blue) 100%);
+            border: 2px solid var(--bg-dark);
+            box-shadow: inset 0 0 5px rgba(0, 255, 255, 0.2);
+        }
+
         .navbar {
+            position: sticky;
+            top: 0;
+            left: 0;
+            z-index: 999;
+            ;
             background-color: #0a0a12;
             border-bottom: 1px solid rgba(13, 128, 173, 0.2);
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
