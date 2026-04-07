@@ -1,3 +1,13 @@
+<?php
+require_once 'database.php';
+require_once 'article.php';
+
+$database = new Database();
+$db = $database->getConnection();
+$article = new Article($db);
+
+$articles = $article->All();
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -140,6 +150,16 @@
             margin-bottom: 15px;
         }
 
+        .card-content p.excerpt {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: var(--text-muted);
+        }
         .card-footer {
             display: flex;
             justify-content: space-between;
@@ -155,17 +175,54 @@
         }
 
         .btn-read {
+            display: inline-block;
             background: var(--primary-purple);
             color: white;
+            text-decoration: none;
             border: none;
             padding: 8px 15px;
             border-radius: 6px;
             cursor: pointer;
+            font-size: 14px;
             transition: background 0.3s;
         }
 
         .btn-read:hover {
             background: var(--primary-blue);
+        }
+
+        .err-text {
+            font-family: 'Fira Code', monospace;
+            color: #ff3366;
+            background-color: rgba(255, 51, 102, 0.05);
+            border: 1px solid rgba(255, 51, 102, 0.2);
+            border-left: 4px solid #ff3366;
+            padding: 15px 20px;
+            margin: 30px auto;
+            text-align: center;
+            border-radius: 4px;
+            letter-spacing: 2px;
+            font-weight: 500;
+            text-shadow: 0 0 8px rgba(255, 51, 102, 0.4);
+            max-width: 100%;
+        }
+
+        .err-text::before {
+            content: '[!] ';
+            font-weight: bold;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
         }
     </style>
 </head>
@@ -182,19 +239,24 @@
     <main class="container">
         <h2 class="section-title">All Articles</h2>
         <div class="articles-grid">
-            <article class="article-card">
-                <div class="card-image">
-                    <img src="7X-V5-02-26.png" alt="image">
-                </div>
-                <div class="card-content">
-                    <h3>Philosophy of personal writing</h3>
-                    <p>أهمية الكتابة في التعبير عن الذات وتوثيق الأفكار وتأثيرها على رحلتنا الفكرية...</p>
-                    <div class="card-footer">
-                        <span class="author">Author : me</span>
-                        <button class="btn-read">Reade mor</button>
-                    </div>
-                </div>
-            </article>
+            <?php if (count($articles) > 0): ?>
+                <?php foreach ($articles as $item): ?>
+                    <article class="article-card">
+                        <div class="card-image">
+                            <img src="<?= $item['image_path'] ? $item['image_path'] : 'uploads/default.png'  ?>" alt="<?= $item['alt_text'] ?>">
+                        </div>
+                        <div class="card-content">
+                            <h3><?= htmlspecialchars($item['title']) ?></h3>
+                            <p class="excerpt"><?= htmlspecialchars($item['content']) ?></p>
+                            <div class="card-footer">
+                                <span class="author"><?= htmlspecialchars($item['author']) ?></span>
+                                <a href="read.php?id=<?= $item['id'] ?>" class="btn-read">Reade mor</a>
+                            </div>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            <?php else: echo "<p class='err-text'>NO DATA FOUND IN SCANNED SECTORS</p>"; ?>
+            <?php endif; ?>
         </div>
     </main>
 
