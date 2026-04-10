@@ -57,7 +57,7 @@ $articles = $article->All();
 
         ::-webkit-scrollbar-thumb {
             background: var(--color-7x-purple-light);
-            border-radius: 10px;
+            /* border-radius: 10px; */
         }
 
         .navbar {
