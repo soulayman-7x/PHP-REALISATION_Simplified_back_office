@@ -33,13 +33,17 @@ if (isset($_GET['id'])) {
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap');
+
         :root {
-            --bg-dark: #0f0f1a;
-            --card-bg: #1a1a2e;
-            --primary-purple: #6a0dad;
-            --primary-blue: #00ffff;
-            --text-light: #e0e0e0;
-            --text-muted: #a0a0b5;
+            --color-7x-purple: #6A0DAD;
+            --color-7x-purple-light: #B829EA;
+            --color-7x-blue: #00D4FF;
+            --color-7x-cyan: #00FFFF;
+            --color-7x-dark: #05050A;
+            --text-light: #ffffff;
+            --text-muted: #a0a0a0;
+            --neon-green: #00ffcc;
         }
 
         * {
@@ -50,77 +54,122 @@ if (isset($_GET['id'])) {
         }
 
         body {
-            background-color: var(--bg-dark);
+            background-color: var(--color-7x-dark);
+            color: var(--text-light);
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(106, 13, 173, 0.12) 0%, transparent 60%),
+                radial-gradient(circle at 50% 100%, rgba(0, 212, 255, 0.08) 0%, transparent 60%);
+            background-attachment: fixed;
+            line-height: 1.6;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--color-7x-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-7x-purple-light);
+            border-radius: 10px;
+        }
+
+        ::selection {
+            background: var(--color-7x-purple);
             color: var(--text-light);
         }
 
         .container {
             max-width: 800px;
-            margin: 50px auto;
-            padding: 0 20px;
+            margin: 60px auto;
+            padding: 0 25px;
         }
 
         .btn-back {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: var(--primary-blue);
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 40px;
+            color: var(--neon-green);
+            background: rgba(0, 255, 204, 0.05);
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 1px solid transparent;
             text-decoration: none;
             font-family: 'Fira Code', monospace;
-            font-weight: bold;
-            transition: color 0.3s ease;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
         }
 
         .btn-back:hover {
-            color: var(--primary-purple);
+            background: rgba(0, 255, 204, 0.1);
+            border-color: var(--neon-green);
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+            transform: translateX(-5px);
         }
 
         .article-header {
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding-bottom: 20px;
-            margin-bottom: 30px;
+            padding-bottom: 25px;
+            margin-bottom: 35px;
         }
 
         .article-title {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--text-light);
+            line-height: 1.2;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.15);
         }
 
         .article-meta {
-            color: var(--primary-purple);
+            color: var(--color-7x-cyan);
             font-family: 'Fira Code', monospace;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
+            display: inline-block;
+            padding: 6px 12px;
+            background: rgba(0, 255, 255, 0.05);
+            border-radius: 4px;
+            border-left: 3px solid var(--color-7x-cyan);
         }
 
         .article-cover {
             width: 100%;
-            max-height: 400px;
+            max-height: 450px;
             object-fit: cover;
             border-radius: 12px;
-            margin-bottom: 30px;
-            border: 1px solid rgba(106, 13, 173, 0.3);
+            margin-bottom: 40px;
+            border: 1px solid rgba(184, 41, 234, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(184, 41, 234, 0.1);
         }
 
         .article-body {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: var(--text-light);
+            font-size: 1.15rem;
+            line-height: 1.85;
+            color: #f0f0f0;
             white-space: pre-wrap;
+            letter-spacing: 0.3px;
         }
 
         .err-text {
             font-family: 'Fira Code', monospace;
-            color: #ff3366;
-            background-color: rgba(255, 51, 102, 0.05);
-            border: 1px solid rgba(255, 51, 102, 0.2);
-            border-left: 4px solid #ff3366;
-            padding: 15px 20px;
-            margin: 30px auto;
+            color: var(--color-7x-cyan);
+            background-color: rgba(0, 255, 255, 0.05);
+            border: 1px dashed var(--color-7x-cyan);
+            padding: 20px;
             text-align: center;
-            border-radius: 4px;
+            border-radius: 8px;
+            font-size: 15px;
+            letter-spacing: 1px;
+            margin-top: 50px;
         }
     </style>
 </head>
+
 <body>
     <main class="container">
         <a href="index.php" class="btn-back">← RETURN TO SYSTEM</a>
@@ -146,4 +195,5 @@ if (isset($_GET['id'])) {
         <?php endif; ?>
     </main>
 </body>
+
 </html>
